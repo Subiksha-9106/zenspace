@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZenSpace | Sign Up</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background: linear-gradient(to right, #faedcd, #fefae0);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .signup-container {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .signup-box {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .signup-box h1 {
+      color: #6b705c;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+    }
+
+    .signup-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    .signup-box input:focus {
+      border-color: #6b705c;
+    }
+
+    .signup-box button {
+      width: 100%;
+      background-color: #6b705c;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .signup-box button:hover {
+      background-color: #a5a58d;
+    }
+
+    .signup-box p {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    .signup-box a {
+      color: #6b705c;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .signup-box a:hover {
+      text-decoration: underline;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      color: #6b705c;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="signup-container">
+    <div class="signup-box">
+      <div class="logo">🌿 ZenSpace</div>
+      <h1>Create Account</h1>
+
+      <form id="signupForm">
+        <input id="name" type="text" placeholder="Full Name" required />
+        <input id="email" type="email" placeholder="Email Address" required />
+        <input id="password" type="password" placeholder="Password" required />
+        <input id="confirmPassword" type="password" placeholder="Confirm Password" required />
+        <button type="submit">Sign Up</button>
+      </form>
+
+      <p>Already have an account? <a href="login.html">Login</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>©️ 2025 ZenSpace Yoga. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Firebase Scripts -->
+  <script type="module">
+    // Import Firebase
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    // Your Firebase Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyDQxRy_LYFvk01DKujdzdb8eki0RmXTzCk",
+      authDomain: "zenspace-6e9cd.firebaseapp.com",
+      projectId: "zenspace-6e9cd",
+      storageBucket: "zenspace-6e9cd.firebasestorage.app",
+      messagingSenderId: "772579231330",
+      appId: "1:772579231330:web:051f33725265b6d3e8733b",
+      measurementId: "G-4RGWRNF24W"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // Handle Signup
+    const form = document.getElementById("signupForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const pass = document.getElementById("password").value;
+      const confirmPass = document.getElementById("confirmPassword").value;
+
+      if (pass !== confirmPass) {
+        alert("Passwords do NOT match!");
+        return;
+      }
+
+      try {
+        await createUserWithEmailAndPassword(auth, email, pass);
+        alert("Signup Successful!");
+        window.location.href = "login.html";
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+  </script>
+
+</body>
+</html>

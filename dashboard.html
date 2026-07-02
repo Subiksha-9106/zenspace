@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard | ZenSpace Yoga</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fffaf0;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #fefae0;
+      padding: 15px 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #063d62;
+    }
+
+    .dashboard-container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #063d62;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .streak {
+      font-size: 1.5em;
+      color: #ff9933;
+      margin-top: 10px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      background-color: #eee;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+
+    .progress {
+      height: 15px;
+      width: 0;
+      background-color: #ff9933;
+      border-radius: 10px;
+      transition: width 0.5s;
+    }
+
+    .courses {
+      text-align: left;
+      margin-top: 30px;
+    }
+
+    .course-item {
+      background: #fefae0;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .upcoming {
+      background: #e8f6ef;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 30px;
+    }
+
+    .logout-btn {
+      margin-top: 25px;
+      background: #063d62;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      background: #0b567e;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+  <div class="logo">
+    <a href="index.html" style="text-decoration:none; color:#063d62;">🌿 ZenSpace Yoga</a>
+  </div>
+</header>
+
+  <div class="dashboard-container">
+    <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="Profile" class="profile-pic">
+    <h2>Welcome, <span id="username">Yogi</span> 🌸</h2>
+
+    <div class="streak">
+      Your Streak: <span id="streak">0</span> days 🔥
+    </div>
+
+    <div style="margin-top:20px;">
+      <p><strong>Current Course:</strong> Beginner Flow</p>
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
+      <p id="progressText" style="margin-top:8px;">Progress: 0%</p>
+    </div>
+
+    <div class="courses">
+      <h3>📚 Your Courses</h3>
+      <div class="course-item">🧘 Beginner Flow — In Progress</div>
+      <div class="course-item">🔥 Power Yoga — Locked</div>
+      <div class="course-item">🌿 Hatha Yoga — Locked</div>
+      <div class="course-item">🕯️ Guided Meditation — Locked</div>
+    </div>
+
+    <div class="upcoming">
+      <h3>🌞 Upcoming Goal</h3>
+      <p>Complete 7-Day Beginner Flow Challenge to unlock Power Yoga!</p>
+    </div>
+
+    <button class="logout-btn" id="logout">Logout</button>
+  </div>
+
+  <script>
+    // Get user info from localStorage
+    const usernameEl = document.getElementById("username");
+    const streakEl = document.getElementById("streak");
+    const progressEl = document.getElementById("progress");
+    const progressText = document.getElementById("progressText");
+
+    const user = localStorage.getItem("username") || "Guest";
+    const streak = localStorage.getItem("yogaStreak") || 0;
+    const completedTasks = localStorage.getItem("completedTasks") || 0;
+
+    usernameEl.textContent = user;
+    streakEl.textContent = streak;
+    let progressValue = (completedTasks / 3) * 100;
+    progressEl.style.width = progressValue + "%";
+    progressText.textContent = `Progress: ${progressValue}%`;
+
+    // Logout button
+    document.getElementById("logout").addEventListener("click", () => {
+      localStorage.removeItem("username");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

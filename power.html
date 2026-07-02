@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power Yoga | ZenSpace Yoga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fffbea;
+      margin: 0;
+      padding: 0;
+      color: #444;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background-color: #6b705c;
+      color: white;
+      height: 100vh;
+      position: fixed;
+      right: 0;
+      top: 0;
+      padding: 30px 20px;
+      overflow-y: auto;
+      box-shadow: -4px 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      font-size: 1.4em;
+      margin-bottom: 20px;
+      color: #fefae0;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar li {
+      margin: 15px 0;
+      line-height: 1.5;
+      font-size: 1em;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .sidebar li:hover {
+      transform: scale(1.05);
+      color: #fefae0;
+      cursor: default;
+    }
+
+    .sidebar hr {
+      border: 0;
+      border-top: 1px solid rgba(255,255,255,0.3);
+      margin: 20px 0;
+    }
+
+    .sidebar .emoji {
+      margin-right: 10px;
+    }
+
+    /* Main Page */
+    .main-content {
+      flex: 1;
+      padding-right: 280px;
+    }
+
+    /* Navbar */
+    header {
+      background-color: #ffffff;
+      padding: 15px 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      border-bottom: 1px solid #f3f3e6;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .logo {
+      font-size: 1.6em;
+      font-weight: 600;
+      color: #6b705c;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #555;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links .active {
+      color: #6b705c;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      text-align: center;
+      padding: 80px 20px 40px;
+      background-color: #fefae0;
+    }
+
+    .hero-section h1 {
+      color: #6b705c;
+      font-size: 2.5em;
+    }
+
+    .hero-section p {
+      font-size: 1.15em;
+      max-width: 700px;
+      margin: 20px auto;
+      color: #555;
+    }
+
+    /* Streak Tracker */
+    .streak-section {
+      background: #ffffff;
+      padding: 30px;
+      text-align: center;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+      margin: 40px auto;
+      max-width: 600px;
+    }
+
+    .streak-section h2 {
+      color: #6b705c;
+    }
+
+    .streak-count {
+      font-size: 3em;
+      color: #b7b377;
+      margin: 20px 0;
+    }
+
+    .progress-container {
+      width: 80%;
+      margin: 20px auto;
+      background: #e9e9d3;
+      border-radius: 10px;
+      height: 15px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 15px;
+      background: #b7b377;
+      width: 0%;
+      transition: width 0.5s;
+    }
+
+    .btn-track {
+      background: #6b705c;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-track:hover {
+      background: #858970;
+    }
+
+    iframe {
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Tasks */
+    .task-section {
+      max-width: 800px;
+      margin: 60px auto;
+      text-align: center;
+    }
+
+    .task-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      padding: 20px;
+      margin-bottom: 25px;
+      transition: transform 0.3s;
+    }
+
+    .task-card:hover {
+      transform: scale(1.02);
+    }
+
+    .task-card button {
+      margin-top: 10px;
+      padding: 10px 25px;
+      border: none;
+      background: #6b705c;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .task-card button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    /* Benefits */
+    .benefits {
+      margin-top: 50px;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .benefits h2 {
+      color: #6b705c;
+    }
+
+    .benefits ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .benefits li {
+      padding: 10px 0;
+      font-size: 1.1em;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #6b705c;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 50px;
+      font-size: 0.95em;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main-content">
+
+    <!-- Navbar -->
+    <header>
+      <nav class="navbar">
+        <div class="logo">ZenSpace</div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="classes.html" class="active">Classes</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <h1>Power Yoga 🌿</h1>
+      <p>Reignite your strength and serenity through mindful Power Yoga practice — a balance of power and peace.</p>
+    </section>
+
+    <!-- Streak Tracker -->
+    <section class="streak-section">
+      <h2>Your Growth Streak</h2>
+      <p>Stay consistent and nurture your body and mind every day.</p>
+      <div class="streak-count" id="streakCount">0 🌿</div>
+
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <button class="btn-track" id="markToday">Mark Today as Complete</button>
+      <p id="lastDate" style="margin-top:10px; font-style:italic; color:#555;"></p>
+    </section>
+
+    <!-- Tasks -->
+    <section class="task-section">
+      <h2>🧘 Power Yoga Sessions</h2>
+
+      <div class="task-card" id="task1">
+        <h3>Session 1: Core Awakening</h3>
+        <p>Strengthen your core and awaken your inner energy through mindful flow.</p>
+        <iframe width="350" height="200" src="https://www.youtube.com/embed/ml6cT4AZdqI" allowfullscreen></iframe>
+        <br><button onclick="completeTask(1)">Complete Session 1</button>
+      </div>
+
+      <div class="task-card" id="task2">
+        <h3>Session 2: Ground & Flow</h3>
+        <p>Embrace balance and endurance with a full-body mindful Power Yoga session.</p>
+        <iframe width="350" height="200" src="https://www.youtube.com/embed/g_tea8ZNk5A" allowfullscreen></iframe>
+        <br><button onclick="completeTask(2)" disabled>Complete Session 2</button>
+      </div>
+
+      <div class="task-card" id="task3">
+        <h3>Session 3: Restore & Reflect</h3>
+        <p>Unwind with gentle stretches and breathwork to restore harmony.</p>
+        <iframe width="350" height="200" src="https://www.youtube.com/embed/4pKly2JojMw" allowfullscreen></iframe>
+        <br><button onclick="completeTask(3)" disabled>Complete Session 3</button>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="content">
+      <div class="benefits">
+        <h2>🌿 Benefits of Power Yoga</h2>
+        <ul>
+          <li>💪 Builds strength, balance, and flexibility</li>
+          <li>🧘‍♀️ Enhances focus and inner calm</li>
+          <li>💓 Boosts energy and vitality</li>
+          <li>🌿 Improves posture and mindfulness</li>
+          <li>☀️ Encourages holistic well-being</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>©️ 2025 ZenSpace Yoga | Cultivate Balance & Strength</p>
+    </footer>
+
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>🌼 Benefits of Yoga</h2>
+    <ul>
+      <li><span class="emoji">🌬️</span> Deepens breathing and calmness</li>
+      <li><span class="emoji">🧠</span> Brings clarity and focus</li>
+      <li><span class="emoji">💤</span> Encourages restful sleep</li>
+      <li><span class="emoji">⚖️</span> Balances body and mind</li>
+      <li><span class="emoji">🔥</span> Strengthens metabolism and energy</li>
+      <li><span class="emoji">💓</span> Supports heart and emotional health</li>
+      <li><span class="emoji">🌿</span> Fosters mindfulness and inner peace</li>
+    </ul>
+    <hr>
+    <h2>✨ Stay Grounded</h2>
+    <p style="font-size:0.95em;">Every day of practice deepens your connection with strength and stillness.</p>
+  </aside>
+
+  <script>
+    // 🌿 Power Yoga Tracker
+    const streakCountEl = document.getElementById("streakCount");
+    const markBtn = document.getElementById("markToday");
+    const lastDateEl = document.getElementById("lastDate");
+    const progressBar = document.getElementById("progressBar");
+
+    let streak = parseInt(localStorage.getItem("powerStreak")) || 0;
+    let lastDate = localStorage.getItem("powerLastPracticeDate");
+    let completedTasks = JSON.parse(localStorage.getItem("powerCompletedTasks")) || [];
+
+    function updateDisplay() {
+      streakCountEl.textContent = `${streak} 🌿`;
+      if (lastDate) lastDateEl.textContent = `Last practiced on: ${new Date(lastDate).toDateString()}`;
+      updateProgress();
+      updateTasks();
+    }
+
+    markBtn.addEventListener("click", () => {
+      const today = new Date().toDateString();
+      if (lastDate === today) return alert("You’ve already marked today!");
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+
+      if (lastDate === yesterday.toDateString()) streak++;
+      else streak = 1;
+
+      lastDate = today;
+      localStorage.setItem("powerStreak", streak);
+      localStorage.setItem("powerLastPracticeDate", lastDate);
+      updateDisplay();
+    });
+
+    function updateProgress() {
+      const percentage = Math.min((streak / 7) * 100, 100);
+      progressBar.style.width = `${percentage}%`;
+    }
+
+    function completeTask(num) {
+      if (!completedTasks.includes(num)) {
+        completedTasks.push(num);
+        localStorage.setItem("powerCompletedTasks", JSON.stringify(completedTasks));
+        alert(`✅ Session ${num} completed!`);
+        updateTasks();
+      }
+    }
+
+    function updateTasks() {
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.querySelector(`#task${i} button`);
+        if (completedTasks.includes(i)) {
+          btn.textContent = "Completed ✅";
+          btn.disabled = true;
+        } else if (i === 1 || completedTasks.includes(i - 1)) {
+          btn.disabled = false;
+        } else {
+          btn.disabled = true;
+        }
+      }
+    }
+
+    updateDisplay();
+  </script>
+</body>
+</html>

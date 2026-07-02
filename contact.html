@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZenSpace | Contact Us</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Contact Page Specific Styling */
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 50px 10%;
+      background-color: #fefae0;
+    }
+
+    .contact-text {
+      flex: 1;
+      min-width: 300px;
+      text-align: left;
+    }
+
+    .contact-text h1 {
+      font-size: 2.5rem;
+      color: #6b705c;
+      margin-bottom: 1rem;
+    }
+
+    .contact-text p {
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .contact-img {
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+    }
+
+    .contact-img img {
+      width: 100%;
+      max-width: 450px;
+      border-radius: 20px;
+    }
+
+    .contact-section {
+      text-align: center;
+      padding: 60px 10%;
+      background: #faedcd;
+    }
+
+    .contact-section h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #6b705c;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .contact-form label {
+      width: 100%;
+      text-align: left;
+      margin-bottom: 5px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .contact-form button {
+      background-color: #6b705c;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      background-color: #a5a58d;
+    }
+
+    @media (max-width: 768px) {
+      .contact-container {
+        flex-direction: column;
+        padding: 30px 5%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+  <div class="navbar">
+    <div class="logo">🌿ZenSpace</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="classes.html">Classes</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+  <!-- Contact Hero (Fixed Alignment) -->
+  <section class="contact-container">
+    <div class="contact-text">
+      <h1>Contact ZenSpace</h1>
+      <p>
+        We’d love to hear from you! Whether you have a question about classes, schedules, or memberships — our team is here to help you find your inner balance.
+      </p>
+    </div>
+    <div class="contact-img">
+      <img src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=900&q=80" alt="Yoga Contact">
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="contact-section">
+    <h2>Get In Touch</h2>
+    <form class="contact-form">
+  <input type="text" name="name" placeholder="Your Name" required>
+  <input type="email" name="email" placeholder="Your Email" required>
+  <textarea name="message" placeholder="Your Message" required></textarea>
+  <button type="submit">Send Message</button>
+</form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 ZenSpace Yoga. All Rights Reserved.</p>
+  </footer>
+<script src="script.js"></script>
+</body>
+</html>

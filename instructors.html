@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZenSpace | Instructors</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Instructor Page Styling */
+    .instructor-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 50px 10%;
+      background-color: #faedcd;
+    }
+
+    .instructor-text {
+      flex: 1;
+      min-width: 300px;
+      text-align: left;
+    }
+
+    .instructor-text h1 {
+      font-size: 2.5rem;
+      color: #6b705c;
+      margin-bottom: 1rem;
+    }
+
+    .instructor-text p {
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .instructor-img {
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+    }
+
+    .instructor-img img {
+      width: 100%;
+      max-width: 450px;
+      border-radius: 20px;
+    }
+
+    .instructors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      padding: 60px 10%;
+      background: #fefae0;
+    }
+
+    .instructor-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .instructor-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .instructor-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .instructor-card h3 {
+      margin-top: 1rem;
+      color: #6b705c;
+    }
+
+    .instructor-card p {
+      color: #333;
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .instructor-hero {
+        flex-direction: column;
+        padding: 30px 5%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">ZenSpace</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="classes.html">Classes</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="instructors.html" class="active">Instructors</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Instructor Intro -->
+  <section class="instructor-hero">
+    <div class="instructor-text">
+      <h1>Meet Our Instructors</h1>
+      <p>
+        Our ZenSpace instructors bring years of experience, warmth, and wisdom to every class.  
+        They are dedicated to helping you achieve mindfulness, flexibility, and inner strength — one pose at a time.
+      </p>
+    </div>
+    <div class="instructor-img">
+      <img src="https://images.unsplash.com/photo-1603988363607-e1e4a66962e3?auto=format&fit=crop&w=900&q=80" alt="Yoga Instructor">
+    </div>
+  </section>
+
+  <!-- Instructor Cards -->
+  <section class="instructors-grid">
+    <div class="instructor-card">
+      <img src="images/aria.jpg" alt="Instructor 1">
+      <h3>Aria Sharma</h3>
+      <p>Certified Yoga Instructor (Vinyasa & Mindfulness). 8+ years of teaching experience in India and abroad.</p>
+    </div>
+
+    <div class="instructor-card">
+      <img src="images/ravii.jpg" alt="Instructor 2">
+      <h3>Ravi Mehta</h3>
+      <p>Hatha Yoga Expert focused on body alignment, balance, and breathing for all skill levels.</p>
+    </div>
+
+    <div class="instructor-card">
+      <img src="images/priya.jpg" alt="Instructor 3">
+      <h3>Priya Nair</h3>
+      <p>Specializes in prenatal yoga and meditation techniques to enhance physical and emotional wellness.</p>
+    </div>
+
+    <div class="instructor-card">
+      <img src="images/alex.jpg" alt="Instructor 4">
+      <h3>Alex Verma</h3>
+      <p>Expert in Power Yoga and Fitness Yoga — perfect for students seeking strength and agility training.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 ZenSpace Yoga. All Rights Reserved.</p>
+  </footer>
+<script src="script.js"></script>
+</body>
+</html>

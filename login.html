@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login to ZenSpace</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1920&q=80")
+        no-repeat center center / cover;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(8px);
+      z-index: 0;
+    }
+
+    .login-container {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      padding: 50px 60px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .login-container h2 {
+      margin-bottom: 25px;
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 10px 0;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      background-color: rgba(255, 255, 255, 0.8);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 18px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .login-footer {
+      margin-top: 22px;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .login-footer a {
+      color: #2563eb;
+      text-decoration: none;
+      margin-left: 5px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-container">
+    <h2><span class="zen-icon">🌿</span> ZenSpace Login</h2>
+
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Enter Email" required />
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter Password"
+        required
+      />
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="login-footer">
+      Don’t have an account? <a href="signup.html">Sign Up</a>
+    </div>
+  </div>
+
+  <!-- 🔥 FIREBASE AUTH SCRIPT -->
+  <script type="module">
+    /* IMPORT FIREBASE */
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+    } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+    /* YOUR FIREBASE CONFIG (YOU PROVIDED THIS) */
+    const firebaseConfig = {
+      apiKey: "AIzaSyDQxRy_LYFvk01DKujdzdb8eki0RmXTzCk",
+      authDomain: "zenspace-6e9cd.firebaseapp.com",
+      projectId: "zenspace-6e9cd",
+      storageBucket: "zenspace-6e9cd.firebasestorage.app",
+      messagingSenderId: "772579231330",
+      appId: "1:772579231330:web:051f33725265b6d3e8733b",
+      measurementId: "G-4RGWRNF24W",
+    };
+
+    /* INITIALIZE FIREBASE */
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    /* LOGIN FUNCTION */
+    document.getElementById("loginForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const pass = document.getElementById("password").value;
+
+      signInWithEmailAndPassword(auth, email, pass)
+        .then((userCredential) => {
+          alert("Login Successful!");
+          window.location.href = "home.html";
+        })
+        .catch((error) => {
+          alert("Login Failed: " + error.message);
+        });
+    });
+  </script>
+</body>
+</html>
